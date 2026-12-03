@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    touch-action: none;
+    font-family: 'Nunito', 'PingFang SC', 'Yuanti SC', 'Hiragino Maru Gothic ProN', 'Microsoft YaHei', sans-serif;
+  }
+}
+
+.font-display {
+  font-family: 'Fredoka', 'Yuanti SC', 'STYuanti', 'Hiragino Maru Gothic ProN', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+.font-score {
+  font-family: 'Fredoka', 'Nunito', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes modalPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.94) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes scoreBump {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.16);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes empJitter {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-2px, 1px); }
+  50% { transform: translate(2px, -1px); }
+  75% { transform: translate(-1px, -1px); }
+}
+
+.animate-modal-pop {
+  animation: modalPop 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-score-bump {
+  animation: scoreBump 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-emp-jitter {
+  animation: empJitter 0.14s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-modal-pop,
+  .animate-score-bump,
+  .animate-emp-jitter {
+    animation: none !important;
+  }
+}

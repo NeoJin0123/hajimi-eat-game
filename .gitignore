@@ -1,0 +1,21 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+
+# Local Netlify folder
+.netlify
+
+# Internal AI Studio workspace and reference material
+.aistudio/
+public/assets/aistudio/
+
+# Full-resolution source artwork (the game uses the optimized web copies)
+src/assets/images/
+
+# Local media and test captures
+trailer.mp4
+offline-check.png
